@@ -1002,7 +1002,7 @@ function App() {
           ? 'YL Event Studio — Contact'
           : servicesPage
             ? 'YL Event Studio — Services'
-            : 'YL Event Studio — A Beautiful Space for Every Occasion'
+            : 'YL Event Studio | Experience Event'
   }, [aboutPage, contactPage, galleryPage, servicesPage])
 
   useEffect(() => {
