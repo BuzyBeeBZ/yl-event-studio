@@ -158,6 +158,30 @@ button {
   resize: none;
 }
 
+.contact-form button:disabled {
+  cursor: wait;
+  opacity: 0.68;
+  transform: none;
+}
+
+.contact-form-status {
+  margin: 0;
+  color: rgba(27, 19, 60, 0.78);
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.contact-form-status.is-error {
+  color: #8f2f3b;
+}
+
+.contact-form-status a {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
 .contact-field select {
   appearance: none;
   background-image:

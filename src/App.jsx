@@ -803,6 +803,47 @@ function GalleryPage({ onNavigate }) {
 }
 
 function ContactPage({ onNavigate }) {
+  const [formStatus, setFormStatus] = useState({ state: 'idle', message: '' })
+
+  async function handleContactSubmit(event) {
+    event.preventDefault()
+
+    const form = event.currentTarget
+
+    if (!form.reportValidity()) return
+
+    setFormStatus({ state: 'submitting', message: 'Sending your inquiry…' })
+
+    try {
+      const formData = new FormData(form)
+      const response = await fetch('https://formsubmit.co/ajax/hello@yleventstudio.com', {
+        method: 'POST',
+        headers: {
+          Accept: 'application/json',
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(Object.fromEntries(formData.entries())),
+      })
+
+      const result = await response.json().catch(() => null)
+
+      if (!response.ok || result?.success === false || result?.success === 'false') {
+        throw new Error(result?.message || 'The inquiry could not be sent.')
+      }
+
+      form.reset()
+      setFormStatus({
+        state: 'success',
+        message: 'Thank you. Your inquiry has been sent to YL Event Studio.',
+      })
+    } catch {
+      setFormStatus({
+        state: 'error',
+        message: 'We couldn’t send your inquiry.',
+      })
+    }
+  }
+
   return (
     <>
       <a className="skip-link" href="#main-content">Skip to main content</a>
@@ -818,24 +859,36 @@ function ContactPage({ onNavigate }) {
               </h1>
 
               <form
-                action="mailto:hello@yleventstudio.com"
+                action="https://formsubmit.co/hello@yleventstudio.com"
                 className="contact-form mt-12 grid gap-x-6 gap-y-8 sm:grid-cols-2"
-                encType="text/plain"
                 method="post"
+                onSubmit={handleContactSubmit}
               >
+                <input name="_subject" type="hidden" value="New YL Event Studio inquiry" />
+                <input name="_template" type="hidden" value="table" />
+                <input name="_captcha" type="hidden" value="false" />
+                <input
+                  aria-hidden="true"
+                  autoComplete="off"
+                  className="hidden"
+                  name="_honey"
+                  tabIndex="-1"
+                  type="text"
+                />
+
                 <label className="contact-field sm:col-span-2">
                   <span>Name</span>
-                  <input autoComplete="name" name="Name" required type="text" />
+                  <input autoComplete="name" name="name" required type="text" />
                 </label>
 
                 <label className="contact-field sm:col-span-2">
                   <span>Email</span>
-                  <input autoComplete="email" name="Email" required type="email" />
+                  <input autoComplete="email" name="email" required type="email" />
                 </label>
 
                 <label className="contact-field">
                   <span>Event Type</span>
-                  <select defaultValue="" name="Event Type" required>
+                  <select autoComplete="off" defaultValue="" name="event_type" required>
                     <option disabled value="">Select an option</option>
                     <option value="Wedding">Wedding</option>
                     <option value="Private Party">Private Party</option>
@@ -846,22 +899,36 @@ function ContactPage({ onNavigate }) {
 
                 <label className="contact-field">
                   <span>Event Date</span>
-                  <input name="Event Date" required type="date" />
+                  <input autoComplete="off" name="event_date" required type="date" />
                 </label>
 
                 <label className="contact-field sm:col-span-2">
                   <span>Message</span>
-                  <textarea name="Message" required rows="4" />
+                  <textarea name="message" required rows="4" />
                 </label>
 
-                <div className="sm:col-span-2">
+                <div className="flex flex-col items-start gap-4 sm:col-span-2">
                   <button
                     className="group inline-flex min-h-12 items-center gap-3 rounded-xl bg-ink px-7 py-3.5 text-sm font-semibold text-white shadow-[0_12px_30px_rgba(27,19,60,0.2)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_16px_36px_rgba(27,19,60,0.28)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/50 focus-visible:ring-offset-2 active:scale-[0.98] motion-reduce:hover:translate-y-0"
+                    disabled={formStatus.state === 'submitting'}
                     type="submit"
                   >
-                    Send inquiry
+                    {formStatus.state === 'submitting' ? 'Sending…' : 'Send inquiry'}
                     <ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 motion-reduce:transform-none" strokeWidth={1.75} />
                   </button>
+
+                  {formStatus.message && (
+                    <p
+                      aria-live="polite"
+                      className={`contact-form-status ${formStatus.state === 'error' ? 'is-error' : ''}`}
+                      role="status"
+                    >
+                      {formStatus.message}
+                      {formStatus.state === 'error' && (
+                        <>{' '}<a href="mailto:hello@yleventstudio.com">Email hello@yleventstudio.com directly</a>.</>
+                      )}
+                    </p>
+                  )}
                 </div>
               </form>
             </div>
