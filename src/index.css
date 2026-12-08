@@ -76,21 +76,50 @@ button {
   background: var(--color-paper);
 }
 
-.gallery-hero {
-  background:
+.gallery-surface {
+  --surface-gradient:
     radial-gradient(circle at 14% 76%, rgba(246, 178, 154, 0.2), transparent 30%),
     radial-gradient(circle at 84% 22%, rgba(165, 170, 122, 0.3), transparent 34%),
     linear-gradient(145deg, #fff8f1 18%, #f4eee2 60%, #fff8f1 100%);
+  background-image:
+    linear-gradient(var(--gallery-fade-direction, to bottom), var(--color-paper), transparent 8rem),
+    var(--surface-gradient);
 }
 
-.services-hero {
-  background:
+.gallery-surface#top {
+  --gallery-fade-direction: to top;
+}
+
+.services-surface {
+  --surface-gradient:
     radial-gradient(circle at 10% 78%, rgba(246, 178, 154, 0.2), transparent 30%),
     radial-gradient(circle at 86% 20%, rgba(165, 170, 122, 0.3), transparent 35%),
     linear-gradient(145deg, #fff8f1 18%, #f1ecdf 62%, #fff8f1 100%);
+  background-image: var(--surface-gradient);
 }
 
-.services-hero-frame {
+.about-surface {
+  --surface-gradient:
+    radial-gradient(circle at 8% 78%, rgba(246, 178, 154, 0.2), transparent 28%),
+    radial-gradient(circle at 78% 18%, rgba(165, 170, 122, 0.28), transparent 32%),
+    linear-gradient(145deg, #fff8f1 20%, #f4eee2 62%, #fff8f1 100%);
+  background-image: var(--surface-gradient);
+}
+
+.about-hero > .about-surface {
+  background-image:
+    linear-gradient(to top, var(--color-paper), transparent 8rem),
+    var(--surface-gradient);
+}
+
+.page-content {
+  background-image:
+    linear-gradient(var(--color-paper), transparent 8rem),
+    linear-gradient(to top, var(--color-paper), transparent 8rem),
+    var(--surface-gradient);
+}
+
+.services-image-frame {
   border: 1px solid rgba(255, 248, 241, 0.88);
   box-shadow:
     inset 0 1px 0 rgba(255, 248, 241, 0.72),
@@ -102,11 +131,6 @@ button {
   border: 1px solid rgba(255, 248, 241, 0.38);
   background: linear-gradient(135deg, rgba(42, 51, 1, 0.5), rgba(42, 51, 1, 0.22));
   box-shadow: inset 0 1px 0 rgba(255, 248, 241, 0.24);
-}
-
-.service-brief figure {
-  border: 1px solid rgba(255, 248, 241, 0.16);
-  box-shadow: 0 28px 60px rgba(0, 0, 0, 0.24);
 }
 
 .contact-hero {
@@ -377,17 +401,10 @@ button {
 }
 
 .gallery-collection {
-  border: 1px solid rgba(255, 248, 241, 0.18);
+  border: 1px solid rgba(255, 248, 241, 0.88);
   box-shadow:
-    inset 0 1px 0 rgba(255, 248, 241, 0.16),
-    0 28px 64px rgba(0, 0, 0, 0.24);
-}
-
-.about-hero-wash {
-  background:
-    radial-gradient(circle at 8% 78%, rgba(246, 178, 154, 0.2), transparent 28%),
-    radial-gradient(circle at 78% 18%, rgba(165, 170, 122, 0.28), transparent 32%),
-    linear-gradient(145deg, #fff8f1 20%, #f4eee2 62%, #fff8f1 100%);
+    inset 0 1px 0 rgba(255, 248, 241, 0.7),
+    0 28px 64px rgba(38, 35, 33, 0.14);
 }
 
 .about-image-frame {

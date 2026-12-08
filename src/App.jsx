@@ -277,7 +277,7 @@ function AboutPage({ onNavigate }) {
       <a className="skip-link" href="#main-content">Skip to main content</a>
       <main id="main-content" className="overflow-hidden bg-paper">
         <section id="top" className="about-hero relative min-h-[100svh] overflow-hidden px-5 sm:px-8 lg:px-12">
-          <div className="about-hero-wash absolute inset-0" aria-hidden="true" />
+          <div className="about-surface absolute inset-0" aria-hidden="true" />
           <SiteHeader onNavigate={onNavigate} page="about" />
 
           <div className="relative z-10 mx-auto grid min-h-[100svh] max-w-7xl items-center gap-12 pb-20 pt-32 lg:grid-cols-12 lg:gap-14 xl:gap-16">
@@ -323,14 +323,14 @@ function AboutPage({ onNavigate }) {
           </div>
         </section>
 
-        <section id="legacy" className="scroll-mt-20 bg-ink px-5 py-20 text-paper sm:px-8 sm:py-28 lg:px-12 lg:py-36">
+        <section id="legacy" className="about-surface page-content scroll-mt-20 px-5 py-20 text-ink sm:px-8 sm:py-28 lg:px-12 lg:py-36">
           <div className="mx-auto grid max-w-7xl gap-14 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-4">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-paper/50">Our legacy</p>
-              <p className="mt-8 font-['Instrument_Serif'] text-[8rem] leading-[0.7] tracking-tight text-paper sm:text-[11rem]">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-ink/70">Our legacy</p>
+              <p className="mt-8 font-['Instrument_Serif'] text-[8rem] leading-[0.7] tracking-tight sm:text-[11rem]">
                 10+
               </p>
-              <p className="mt-7 max-w-xs text-sm uppercase leading-6 tracking-[0.16em] text-paper/55">
+              <p className="mt-7 max-w-xs text-sm uppercase leading-6 tracking-[0.16em] text-ink/70">
                 Years learning what turns a room into an experience
               </p>
             </div>
@@ -339,7 +339,7 @@ function AboutPage({ onNavigate }) {
                 Craft is our culture.
                 <span className="block">Care is our standard.</span>
               </h2>
-              <p className="mt-8 max-w-2xl text-base leading-7 text-paper/70 sm:text-lg sm:leading-8">
+              <p className="mt-8 max-w-2xl text-base leading-7 text-ink/70 sm:text-lg sm:leading-8">
                 For more than ten years, YL Event Studio has brought creative direction,
                 event operations, and hospitality together under one roof. We build every
                 experience around clarity, calm, and the confidence that every detail has
@@ -372,67 +372,67 @@ function AboutPage({ onNavigate }) {
           </div>
         </section>
 
-        <section id="leadership" className="scroll-mt-20 bg-[#EEE8DE] px-5 py-20 sm:px-8 sm:py-28 lg:px-12 lg:py-36">
-          <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
-            <figure className="relative min-h-[480px] overflow-hidden rounded-[2.5rem] lg:col-span-5 lg:min-h-[680px]">
-              <img
-                alt="A pastel floral arch and a gold candelabra overlooking the water"
-                className="absolute inset-0 h-full w-full object-cover object-[center_60%]"
-                height="2160"
-                loading="lazy"
-                src="/about-leadership-floral-arch.jpg"
-                width="1440"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-ink/40 via-transparent to-transparent" aria-hidden="true" />
-            </figure>
+        <div className="about-surface page-content">
+          <section id="leadership" className="scroll-mt-20 px-5 py-20 sm:px-8 sm:py-28 lg:px-12 lg:py-36">
+            <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
+              <figure className="relative min-h-[480px] overflow-hidden rounded-[2.5rem] lg:col-span-5 lg:min-h-[680px]">
+                <img
+                  alt="A pastel floral arch and a gold candelabra overlooking the water"
+                  className="absolute inset-0 h-full w-full object-cover object-[center_60%]"
+                  height="2160"
+                  loading="lazy"
+                  src="/about-leadership-floral-arch.jpg"
+                  width="1440"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-ink/40 via-transparent to-transparent" aria-hidden="true" />
+              </figure>
 
-            <div className="lg:col-span-7">
-              <p className="section-label">Our leadership</p>
-              <h2 className="mt-4 max-w-3xl font-['Instrument_Serif'] text-5xl leading-[0.94] tracking-tight sm:text-6xl lg:text-7xl">
-                Leadership that stays
-                <span className="block">close to the work.</span>
-              </h2>
-              <p className="mt-7 max-w-2xl text-base leading-7 text-ink/70 sm:text-lg sm:leading-8">
-                Our approach is collaborative and hands-on. Strategy, creativity, and delivery
-                stay connected so decisions remain clear and the final experience feels whole.
-              </p>
+              <div className="lg:col-span-7">
+                <p className="section-label">Our leadership</p>
+                <h2 className="mt-4 max-w-3xl font-['Instrument_Serif'] text-5xl leading-[0.94] tracking-tight sm:text-6xl lg:text-7xl">
+                  Leadership that stays
+                  <span className="block">close to the work.</span>
+                </h2>
+                <p className="mt-7 max-w-2xl text-base leading-7 text-ink/70 sm:text-lg sm:leading-8">
+                  Our approach is collaborative and hands-on. Strategy, creativity, and delivery
+                  stay connected so decisions remain clear and the final experience feels whole.
+                </p>
 
-              <div className="mt-10 border-t border-ink/15">
-                {leadershipApproach.map(([title, description]) => (
-                  <div className="grid gap-3 border-b border-ink/15 py-6 sm:grid-cols-[0.85fr_1.4fr] sm:gap-8" key={title}>
-                    <h3 className="font-['Instrument_Serif'] text-3xl leading-none">{title}</h3>
-                    <p className="text-sm leading-6 text-ink/65 sm:text-base sm:leading-7">{description}</p>
-                  </div>
-                ))}
+                <div className="mt-10 border-t border-ink/15">
+                  {leadershipApproach.map(([title, description]) => (
+                    <div className="grid gap-3 border-b border-ink/15 py-6 sm:grid-cols-[0.85fr_1.4fr] sm:gap-8" key={title}>
+                      <h3 className="font-['Instrument_Serif'] text-3xl leading-none">{title}</h3>
+                      <p className="text-sm leading-6 text-ink/65 sm:text-base sm:leading-7">{description}</p>
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
-          </div>
-        </section>
+          </section>
 
-        <section id="contact" className="scroll-mt-20 bg-paper px-4 pb-4 pt-4 sm:px-6 sm:pb-6 sm:pt-6">
-          <div className="relative mx-auto flex min-h-[620px] max-w-[1500px] items-center justify-center overflow-hidden rounded-[2.5rem] bg-accent px-5 py-20 text-center">
-            <div className="contact-orb contact-orb-one" aria-hidden="true" />
-            <div className="contact-orb contact-orb-two" aria-hidden="true" />
-            <div className="relative z-10 flex max-w-4xl flex-col items-center">
-              <p className="section-label">Create with experience</p>
-              <h2 className="mt-5 font-['Instrument_Serif'] text-5xl leading-[0.9] tracking-tight sm:text-7xl lg:text-8xl">
-                Your vision deserves
-                <span className="block">an experienced hand.</span>
-              </h2>
-              <p className="mt-6 max-w-xl text-base leading-7 text-ink/70">
-                Tell us what you are planning, and we will help shape the path from first idea
-                to final guest experience.
-              </p>
-              <a
-                className="group mt-8 inline-flex min-h-11 items-center gap-2 rounded-xl bg-ink px-7 py-3.5 text-sm font-semibold text-paper shadow-[0_10px_30px_rgba(42,51,1,0.22)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_14px_36px_rgba(42,51,1,0.30)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper focus-visible:ring-offset-2 focus-visible:ring-offset-accent active:scale-[0.98] motion-reduce:hover:translate-y-0"
-                href="mailto:hello@yleventstudio.com?subject=Event%20inquiry"
-              >
-                Start an inquiry
-                <ArrowRight aria-hidden="true" className="h-4 w-4" strokeWidth={1.75} />
-              </a>
+          <section id="contact" className="scroll-mt-20 px-4 py-4 sm:px-6 sm:py-6">
+            <div className="about-surface relative mx-auto flex min-h-[620px] max-w-[1500px] items-center justify-center overflow-hidden rounded-[2.5rem] px-5 py-20 text-center ring-1 ring-inset ring-ink/10">
+              <div className="relative z-10 flex max-w-4xl flex-col items-center">
+                <p className="section-label">Create with experience</p>
+                <h2 className="mt-5 font-['Instrument_Serif'] text-5xl leading-[0.9] tracking-tight sm:text-7xl lg:text-8xl">
+                  Your vision deserves
+                  <span className="block">an experienced hand.</span>
+                </h2>
+                <p className="mt-6 max-w-xl text-base leading-7 text-ink/70">
+                  Tell us what you are planning, and we will help shape the path from first idea
+                  to final guest experience.
+                </p>
+                <a
+                  className="group mt-8 inline-flex min-h-11 items-center gap-2 rounded-xl bg-ink px-7 py-3.5 text-sm font-semibold text-paper shadow-[0_10px_30px_rgba(42,51,1,0.22)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_14px_36px_rgba(42,51,1,0.30)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-paper active:scale-[0.98] motion-reduce:hover:translate-y-0"
+                  href="mailto:hello@yleventstudio.com?subject=Event%20inquiry"
+                >
+                  Start an inquiry
+                  <ArrowRight aria-hidden="true" className="h-4 w-4" strokeWidth={1.75} />
+                </a>
+              </div>
             </div>
-          </div>
-        </section>
+          </section>
+        </div>
 
         <SiteFooter page="about" />
       </main>
@@ -596,7 +596,7 @@ function ServicesPage({ onNavigate }) {
     <>
       <a className="skip-link" href="#main-content">Skip to main content</a>
       <main id="main-content" className="overflow-hidden bg-paper">
-        <section id="top" className="services-hero relative min-h-[100svh] overflow-hidden px-5 sm:px-8 lg:px-12">
+        <section id="top" className="services-surface relative min-h-[100svh] overflow-hidden px-5 sm:px-8 lg:px-12">
           <SiteHeader onNavigate={onNavigate} page="services" />
 
           <div className="relative z-10 mx-auto flex min-h-[100svh] max-w-7xl flex-col pb-6 pt-28 sm:pb-8 sm:pt-32">
@@ -614,7 +614,7 @@ function ServicesPage({ onNavigate }) {
                 </p>
               </div>
 
-              <figure className="services-hero-frame relative min-h-[360px] overflow-hidden rounded-[2.5rem] sm:min-h-[480px] lg:col-span-5 lg:h-[70vh] lg:max-h-[760px]">
+              <figure className="services-image-frame relative min-h-[360px] overflow-hidden rounded-[2.5rem] sm:min-h-[480px] lg:col-span-5 lg:h-[70vh] lg:max-h-[760px]">
                 <img
                   alt="Yellow roses and blue flowers arranged on an event table"
                   className="absolute inset-0 h-full w-full object-cover"
@@ -647,68 +647,68 @@ function ServicesPage({ onNavigate }) {
           </div>
         </section>
 
-        <section className="bg-charcoal px-5 py-20 text-paper selection:bg-paper selection:text-charcoal sm:px-8 sm:py-28 lg:px-12 lg:py-32">
-          <div className="mx-auto max-w-7xl border-t border-paper/15">
-            {orderedServiceOfferings.map((service, index) => (
-              <article
-                className="service-brief grid scroll-mt-24 gap-8 border-b border-paper/15 py-14 lg:grid-cols-12 lg:items-center lg:gap-14 lg:py-20"
-                id={service.id}
-                key={service.id}
-              >
-                <figure className={`relative min-h-[360px] overflow-hidden rounded-[2rem] sm:min-h-[460px] lg:col-span-6 lg:min-h-[540px] ${index % 2 ? 'lg:order-2' : ''}`}>
-                  <img
-                    alt={service.alt}
-                    className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out hover:scale-[1.025] motion-reduce:transition-none"
-                    height="1000"
-                    loading="lazy"
-                    sizes="(min-width: 1024px) 50vw, calc(100vw - 40px)"
-                    src={service.src}
-                    width="1400"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-charcoal/35 via-transparent to-paper/5" aria-hidden="true" />
-                </figure>
+        <div className="services-surface page-content">
+          <section className="px-5 py-20 text-ink selection:bg-ink selection:text-paper sm:px-8 sm:py-28 lg:px-12 lg:py-32">
+            <div className="mx-auto max-w-7xl border-t border-ink/15">
+              {orderedServiceOfferings.map((service, index) => (
+                <article
+                  className="service-brief grid scroll-mt-24 gap-8 border-b border-ink/15 py-14 lg:grid-cols-12 lg:items-center lg:gap-14 lg:py-20"
+                  id={service.id}
+                  key={service.id}
+                >
+                  <figure className={`services-image-frame relative min-h-[360px] overflow-hidden rounded-[2rem] sm:min-h-[460px] lg:col-span-6 lg:min-h-[540px] ${index % 2 ? 'lg:order-2' : ''}`}>
+                    <img
+                      alt={service.alt}
+                      className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out hover:scale-[1.025] motion-reduce:transition-none"
+                      height="1000"
+                      loading="lazy"
+                      sizes="(min-width: 1024px) 50vw, calc(100vw - 40px)"
+                      src={service.src}
+                      width="1400"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-charcoal/35 via-transparent to-paper/5" aria-hidden="true" />
+                  </figure>
 
-                <div className={`lg:col-span-6 ${index % 2 ? 'lg:order-1 lg:pr-8' : 'lg:pl-8'}`}>
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-paper/48">{service.eyebrow}</p>
-                  <h2 className="mt-5 font-['Instrument_Serif'] text-5xl leading-[0.9] tracking-tight sm:text-6xl lg:text-7xl">
-                    {service.title}
-                  </h2>
-                  <p className="mt-7 max-w-xl text-base leading-7 text-paper/68 sm:text-lg sm:leading-8">
-                    {service.description}
-                  </p>
-                  <ul className="mt-9 flex flex-wrap gap-2.5" aria-label={`${service.title} capabilities`}>
-                    {service.features.map((feature) => (
-                      <li className="rounded-full border border-paper/18 bg-paper/[0.07] px-4 py-2 text-sm text-paper/75 backdrop-blur-sm" key={feature}>
-                        {feature}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section className="bg-paper px-4 py-4 sm:px-6 sm:py-6">
-          <div className="relative mx-auto flex min-h-[560px] max-w-[1500px] items-center justify-center overflow-hidden rounded-[2.5rem] bg-accent px-5 py-20 text-center">
-            <div className="contact-orb contact-orb-one" aria-hidden="true" />
-            <div className="contact-orb contact-orb-two" aria-hidden="true" />
-            <div className="relative z-10 flex max-w-4xl flex-col items-center">
-              <p className="section-label">Start with the format</p>
-              <h2 className="mt-5 font-['Instrument_Serif'] text-5xl leading-[0.9] tracking-tight sm:text-7xl lg:text-8xl">
-                Then make it
-                <span className="block">entirely yours.</span>
-              </h2>
-              <a
-                className="group mt-8 inline-flex min-h-11 items-center gap-2 rounded-xl bg-ink px-7 py-3.5 text-sm font-semibold text-paper shadow-[0_10px_30px_rgba(42,51,1,0.22)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_14px_36px_rgba(42,51,1,0.30)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper focus-visible:ring-offset-2 focus-visible:ring-offset-accent active:scale-[0.98] motion-reduce:hover:translate-y-0"
-                href="/?page=contact"
-              >
-                Plan your event
-                <ArrowRight aria-hidden="true" className="h-4 w-4" strokeWidth={1.75} />
-              </a>
+                  <div className={`lg:col-span-6 ${index % 2 ? 'lg:order-1 lg:pr-8' : 'lg:pl-8'}`}>
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-ink/70">{service.eyebrow}</p>
+                    <h2 className="mt-5 font-['Instrument_Serif'] text-5xl leading-[0.9] tracking-tight sm:text-6xl lg:text-7xl">
+                      {service.title}
+                    </h2>
+                    <p className="mt-7 max-w-xl text-base leading-7 text-ink/70 sm:text-lg sm:leading-8">
+                      {service.description}
+                    </p>
+                    <ul className="mt-9 flex flex-wrap gap-2.5" aria-label={`${service.title} capabilities`}>
+                      {service.features.map((feature) => (
+                        <li className="rounded-full border border-ink/15 bg-paper/60 px-4 py-2 text-sm text-ink/80 backdrop-blur-sm" key={feature}>
+                          {feature}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </article>
+              ))}
             </div>
-          </div>
-        </section>
+          </section>
+
+          <section className="px-4 py-4 sm:px-6 sm:py-6">
+            <div className="services-surface relative mx-auto flex min-h-[560px] max-w-[1500px] items-center justify-center overflow-hidden rounded-[2.5rem] px-5 py-20 text-center ring-1 ring-inset ring-ink/10">
+              <div className="relative z-10 flex max-w-4xl flex-col items-center">
+                <p className="section-label">Start with the format</p>
+                <h2 className="mt-5 font-['Instrument_Serif'] text-5xl leading-[0.9] tracking-tight sm:text-7xl lg:text-8xl">
+                  Then make it
+                  <span className="block">entirely yours.</span>
+                </h2>
+                <a
+                  className="group mt-8 inline-flex min-h-11 items-center gap-2 rounded-xl bg-ink px-7 py-3.5 text-sm font-semibold text-paper shadow-[0_10px_30px_rgba(42,51,1,0.22)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_14px_36px_rgba(42,51,1,0.30)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-paper active:scale-[0.98] motion-reduce:hover:translate-y-0"
+                  href="/?page=contact"
+                >
+                  Plan your event
+                  <ArrowRight aria-hidden="true" className="h-4 w-4" strokeWidth={1.75} />
+                </a>
+              </div>
+            </div>
+          </section>
+        </div>
 
         <SiteFooter page="services" />
       </main>
@@ -726,7 +726,7 @@ function GalleryPage({ onNavigate }) {
     <>
       <a className="skip-link" href="#main-content">Skip to main content</a>
       <main id="main-content" className="overflow-hidden bg-paper">
-        <section id="top" className="gallery-hero relative min-h-[100svh] overflow-hidden px-5 sm:px-8 lg:px-12">
+        <section id="top" className="gallery-surface relative min-h-[100svh] overflow-hidden px-5 sm:px-8 lg:px-12">
           <SiteHeader onNavigate={onNavigate} page="gallery" />
 
           <div className="relative z-10 mx-auto flex min-h-[100svh] max-w-7xl flex-col pb-6 pt-28 sm:pb-8 sm:pt-32">
@@ -774,71 +774,71 @@ function GalleryPage({ onNavigate }) {
           </div>
         </section>
 
-        <section className="bg-charcoal px-5 py-20 text-paper selection:bg-paper selection:text-charcoal sm:px-8 sm:py-28 lg:px-12 lg:py-32">
-          <div className="mx-auto max-w-7xl">
-            <div className="grid gap-5 md:grid-cols-12 md:gap-6">
-              {orderedGalleryCollections.map(({ cover, ...collection }) => (
-                <a
-                  aria-label={`Explore ${collection.title}`}
-                  className={`gallery-collection group relative isolate flex min-h-[520px] scroll-mt-28 flex-col justify-between overflow-hidden rounded-[2.25rem] p-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper sm:p-8 ${collection.className}`}
-                  href={collectionDestination(collection).href}
-                  id={collection.id}
-                  key={collection.id}
-                  onClick={(event) => onNavigate?.(event, collectionDestination(collection))}
-                >
-                  <img
-                    alt={cover?.alt ?? collection.alt}
-                    className="absolute inset-0 -z-20 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.025] motion-reduce:transition-none"
-                    height="1200"
-                    loading="lazy"
-                    sizes="(min-width: 768px) 58vw, calc(100vw - 40px)"
-                    src={cover?.src ?? collection.src}
-                    srcSet={cover ? undefined : collection.srcSet}
-                    style={cover && { objectPosition: cover.objectPosition }}
-                    width="1600"
-                  />
-                  <div className="absolute inset-0 -z-10 bg-gradient-to-b from-charcoal/25 via-transparent to-charcoal/85" aria-hidden="true" />
-                  <span className="w-fit rounded-full border border-paper/30 bg-charcoal/15 px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-paper/85 backdrop-blur-md">
-                    Collection {collection.number}
-                  </span>
-                  <div className="max-w-2xl">
-                    <h2 className="font-['Instrument_Serif'] text-5xl leading-none tracking-tight sm:text-6xl">
-                      {collection.title}
-                    </h2>
-                    <p className="mt-4 max-w-xl text-sm leading-6 text-paper/75 sm:text-base sm:leading-7">
-                      {collection.description}
-                    </p>
-                  </div>
-                </a>
-              ))}
+        <div className="gallery-surface page-content">
+          <section className="px-5 py-20 selection:bg-ink selection:text-paper sm:px-8 sm:py-28 lg:px-12 lg:py-32">
+            <div className="mx-auto max-w-7xl">
+              <div className="grid gap-5 md:grid-cols-12 md:gap-6">
+                {orderedGalleryCollections.map(({ cover, ...collection }) => (
+                  <a
+                    aria-label={`Explore ${collection.title}`}
+                    className={`gallery-collection group relative isolate flex min-h-[520px] scroll-mt-28 flex-col justify-between overflow-hidden rounded-[2.25rem] p-6 text-paper focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-paper sm:p-8 ${collection.className}`}
+                    href={collectionDestination(collection).href}
+                    id={collection.id}
+                    key={collection.id}
+                    onClick={(event) => onNavigate?.(event, collectionDestination(collection))}
+                  >
+                    <img
+                      alt={cover?.alt ?? collection.alt}
+                      className="absolute inset-0 -z-20 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.025] motion-reduce:transition-none"
+                      height="1200"
+                      loading="lazy"
+                      sizes="(min-width: 768px) 58vw, calc(100vw - 40px)"
+                      src={cover?.src ?? collection.src}
+                      srcSet={cover ? undefined : collection.srcSet}
+                      style={cover && { objectPosition: cover.objectPosition }}
+                      width="1600"
+                    />
+                    <div className="absolute inset-0 -z-10 bg-gradient-to-b from-charcoal/25 via-transparent to-charcoal/85" aria-hidden="true" />
+                    <span className="w-fit rounded-full border border-paper/80 bg-paper/90 px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-ink backdrop-blur-md">
+                      Collection {collection.number}
+                    </span>
+                    <div className="max-w-2xl">
+                      <h2 className="font-['Instrument_Serif'] text-5xl leading-none tracking-tight sm:text-6xl">
+                        {collection.title}
+                      </h2>
+                      <p className="mt-4 max-w-xl text-sm leading-6 text-paper/90 sm:text-base sm:leading-7">
+                        {collection.description}
+                      </p>
+                    </div>
+                  </a>
+                ))}
+              </div>
             </div>
-          </div>
-        </section>
+          </section>
 
-        <section id="contact" className="scroll-mt-20 bg-paper px-4 pb-4 pt-4 sm:px-6 sm:pb-6 sm:pt-6">
-          <div className="relative mx-auto flex min-h-[620px] max-w-[1500px] items-center justify-center overflow-hidden rounded-[2.5rem] bg-accent px-5 py-20 text-center">
-            <div className="contact-orb contact-orb-one" aria-hidden="true" />
-            <div className="contact-orb contact-orb-two" aria-hidden="true" />
-            <div className="relative z-10 flex max-w-4xl flex-col items-center">
-              <p className="section-label">Add your story</p>
-              <h2 className="mt-5 font-['Instrument_Serif'] text-5xl leading-[0.9] tracking-tight sm:text-7xl lg:text-8xl">
-                What will the room
-                <span className="block">become for you?</span>
-              </h2>
-              <p className="mt-6 max-w-xl text-base leading-7 text-ink/70">
-                Tell us the occasion, the guest count, and the feeling you want to create. We
-                will help shape the space around it.
-              </p>
-              <a
-                className="group mt-8 inline-flex min-h-11 items-center gap-2 rounded-xl bg-ink px-7 py-3.5 text-sm font-semibold text-paper shadow-[0_10px_30px_rgba(42,51,1,0.22)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_14px_36px_rgba(42,51,1,0.30)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper focus-visible:ring-offset-2 focus-visible:ring-offset-accent active:scale-[0.98] motion-reduce:hover:translate-y-0"
-                href="mailto:hello@yleventstudio.com?subject=Gallery%20inquiry"
-              >
-                Start an inquiry
-                <ArrowRight aria-hidden="true" className="h-4 w-4" strokeWidth={1.75} />
-              </a>
+          <section id="contact" className="scroll-mt-20 px-4 py-4 sm:px-6 sm:py-6">
+            <div className="gallery-surface relative mx-auto flex min-h-[620px] max-w-[1500px] items-center justify-center overflow-hidden rounded-[2.5rem] px-5 py-20 text-center ring-1 ring-inset ring-ink/10">
+              <div className="relative z-10 flex max-w-4xl flex-col items-center">
+                <p className="section-label">Add your story</p>
+                <h2 className="mt-5 font-['Instrument_Serif'] text-5xl leading-[0.9] tracking-tight sm:text-7xl lg:text-8xl">
+                  What will the room
+                  <span className="block">become for you?</span>
+                </h2>
+                <p className="mt-6 max-w-xl text-base leading-7 text-ink/70">
+                  Tell us the occasion, the guest count, and the feeling you want to create. We
+                  will help shape the space around it.
+                </p>
+                <a
+                  className="group mt-8 inline-flex min-h-11 items-center gap-2 rounded-xl bg-ink px-7 py-3.5 text-sm font-semibold text-paper shadow-[0_10px_30px_rgba(42,51,1,0.22)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_14px_36px_rgba(42,51,1,0.30)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-paper active:scale-[0.98] motion-reduce:hover:translate-y-0"
+                  href="mailto:hello@yleventstudio.com?subject=Gallery%20inquiry"
+                >
+                  Start an inquiry
+                  <ArrowRight aria-hidden="true" className="h-4 w-4" strokeWidth={1.75} />
+                </a>
+              </div>
             </div>
-          </div>
-        </section>
+          </section>
+        </div>
 
         <SiteFooter page="gallery" />
       </main>
@@ -1315,99 +1315,101 @@ function App() {
         </div>
       </section>
 
-      <section id="gallery" className="scroll-mt-20 bg-[#2A3301] px-5 py-20 text-paper sm:px-8 sm:py-28 lg:px-12 lg:py-32">
-        <div className="mx-auto max-w-7xl">
-          <div>
+      <div className="gallery-surface page-content">
+        <section id="gallery" className="scroll-mt-20 px-5 py-20 sm:px-8 sm:py-28 lg:px-12 lg:py-32">
+          <div className="mx-auto max-w-7xl">
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-paper/50">Gallery</p>
-              <h2 className="mt-4 font-['Instrument_Serif'] text-5xl leading-none tracking-tight sm:text-6xl lg:text-7xl">
-                Your vision, our innovation.
-              </h2>
+              <div>
+                <p className="section-label">Gallery</p>
+                <h2 className="mt-4 font-['Instrument_Serif'] text-5xl leading-none tracking-tight sm:text-6xl lg:text-7xl">
+                  Your vision, our innovation.
+                </h2>
+              </div>
+              <p className="mt-6 max-w-4xl text-base leading-7 text-ink/70 lg:whitespace-nowrap">
+                From sunlit gatherings to evening celebrations, the studio changes character with every host.
+              </p>
             </div>
-            <p className="mt-6 max-w-4xl text-base leading-7 text-paper/65 lg:whitespace-nowrap">
-              From sunlit gatherings to evening celebrations, the studio changes character with every host.
-            </p>
-          </div>
 
-          <div className="mt-12 grid gap-4 md:h-[720px] md:grid-cols-12 md:grid-rows-2 lg:mt-14">
-            {gallery.map((image) => (
-              <figure
-                className={`group relative min-h-[320px] overflow-hidden rounded-[1.75rem] ${image.className}`}
-                key={image.src}
-              >
-                <img
-                  alt={image.alt}
-                  className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.035] motion-reduce:transition-none"
-                  height="900"
-                  loading="lazy"
-                  sizes="(min-width: 768px) 50vw, 100vw"
-                  src={image.src}
-                  width="1200"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#2A3301]/65 via-transparent to-transparent" />
-                <figcaption className="absolute bottom-0 left-0 p-6 font-['Instrument_Serif'] text-2xl sm:p-7 sm:text-3xl">
-                  {image.label}
-                </figcaption>
-              </figure>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section id="about" className="scroll-mt-20 bg-[#EEE8DE] px-5 py-20 sm:px-8 sm:py-28 lg:px-12 lg:py-36">
-        <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-12 lg:items-center">
-          <div className="lg:col-span-7">
-            <p className="section-label">About YL Event Studio</p>
-            <h2 className="mt-4 max-w-4xl font-['Instrument_Serif'] text-5xl leading-[0.94] tracking-tight sm:text-6xl lg:text-7xl">
-              A blank canvas,
-              <span className="block">without the blank feeling.</span>
-            </h2>
-          </div>
-          <div className="lg:col-span-5">
-            <p className="text-base leading-7 text-ink/75 sm:text-lg sm:leading-8">
-              With 10+ years of experience in the event industry, YL Event Studio brings
-              seasoned insight to every gathering. Our flexible indoor and outdoor
-              spaces, thoughtful finishes, and production-friendly approach make it easier to
-              turn each idea into a memorable experience.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-2.5">
-              {['Private gatherings', 'Creative productions', 'Corporate events'].map((item) => (
-                <span
-                  className="whitespace-nowrap rounded-full border border-ink/10 bg-paper/45 px-4 py-2 text-sm font-medium text-ink/75 lg:px-2.5 2xl:px-4"
-                  key={item}
+            <div className="mt-12 grid gap-4 md:h-[720px] md:grid-cols-12 md:grid-rows-2 lg:mt-14">
+              {gallery.map((image) => (
+                <figure
+                  className={`group relative min-h-[320px] overflow-hidden rounded-[1.75rem] border border-paper/80 shadow-lg shadow-charcoal/10 ${image.className}`}
+                  key={image.src}
                 >
-                  {item}
-                </span>
+                  <img
+                    alt={image.alt}
+                    className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.035] motion-reduce:transition-none"
+                    height="900"
+                    loading="lazy"
+                    sizes="(min-width: 768px) 50vw, 100vw"
+                    src={image.src}
+                    width="1200"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-charcoal/85 via-transparent to-transparent" aria-hidden="true" />
+                  <figcaption className="absolute bottom-0 left-0 p-6 font-['Instrument_Serif'] text-2xl text-paper sm:p-7 sm:text-3xl">
+                    {image.label}
+                  </figcaption>
+                </figure>
               ))}
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section className="bg-[#FFF8F1] px-5 py-20 sm:px-8 sm:py-28 lg:px-12 lg:py-36">
-        <div className="mx-auto max-w-7xl">
-          <div className="max-w-3xl">
-            <p className="section-label">How it comes together</p>
-            <h2 className="mt-4 font-['Instrument_Serif'] text-5xl leading-[0.94] tracking-tight sm:text-6xl">
-              From first walkthrough to final toast.
-            </h2>
+        <section id="about" className="scroll-mt-20 px-5 py-20 sm:px-8 sm:py-28 lg:px-12 lg:py-36">
+          <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-12 lg:items-center">
+            <div className="lg:col-span-7">
+              <p className="section-label">About YL Event Studio</p>
+              <h2 className="mt-4 max-w-4xl font-['Instrument_Serif'] text-5xl leading-[0.94] tracking-tight sm:text-6xl lg:text-7xl">
+                A blank canvas,
+                <span className="block">without the blank feeling.</span>
+              </h2>
+            </div>
+            <div className="lg:col-span-5">
+              <p className="text-base leading-7 text-ink/75 sm:text-lg sm:leading-8">
+                With 10+ years of experience in the event industry, YL Event Studio brings
+                seasoned insight to every gathering. Our flexible indoor and outdoor
+                spaces, thoughtful finishes, and production-friendly approach make it easier to
+                turn each idea into a memorable experience.
+              </p>
+              <div className="mt-8 flex flex-wrap gap-2.5">
+                {['Private gatherings', 'Creative productions', 'Corporate events'].map((item) => (
+                  <span
+                    className="whitespace-nowrap rounded-full border border-ink/15 bg-paper/60 px-4 py-2 text-sm font-medium text-ink/80 lg:px-2.5 2xl:px-4"
+                    key={item}
+                  >
+                    {item}
+                  </span>
+                ))}
+              </div>
+            </div>
           </div>
+        </section>
 
-          <ol className="mt-14 border-t border-ink/15 lg:mt-20">
-            {[
-              ['01', 'Share the idea', 'Tell us what you are planning, when it is happening, and how you want it to feel.'],
-              ['02', 'Shape the creativity', 'Walk through the studio, explore layouts, and make a plan around your guest experience.'],
-              ['03', 'Make it memorable', 'Bring in the details that are yours. We provide the setting; you create the moment.'],
-            ].map(([number, title, description]) => (
-              <li className="grid gap-4 border-b border-ink/15 py-7 sm:grid-cols-12 sm:items-center sm:py-9" key={number}>
-                <span className="text-xs font-semibold tracking-[0.18em] text-ink/50 sm:col-span-2">{number}</span>
-                <h3 className="font-['Instrument_Serif'] text-3xl sm:col-span-4 sm:text-4xl xl:col-span-3">{title}</h3>
-                <p className="max-w-xl text-base leading-7 text-ink/65 sm:col-span-6 xl:col-span-7 xl:max-w-none xl:whitespace-nowrap">{description}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
+        <section className="px-5 py-20 sm:px-8 sm:py-28 lg:px-12 lg:py-36">
+          <div className="mx-auto max-w-7xl">
+            <div className="max-w-3xl">
+              <p className="section-label">How it comes together</p>
+              <h2 className="mt-4 font-['Instrument_Serif'] text-5xl leading-[0.94] tracking-tight sm:text-6xl">
+                From first walkthrough to final toast.
+              </h2>
+            </div>
+
+            <ol className="mt-14 border-t border-ink/15 lg:mt-20">
+              {[
+                ['01', 'Share the idea', 'Tell us what you are planning, when it is happening, and how you want it to feel.'],
+                ['02', 'Shape the creativity', 'Walk through the studio, explore layouts, and make a plan around your guest experience.'],
+                ['03', 'Make it memorable', 'Bring in the details that are yours. We provide the setting; you create the moment.'],
+              ].map(([number, title, description]) => (
+                <li className="grid gap-4 border-b border-ink/15 py-7 sm:grid-cols-12 sm:items-center sm:py-9" key={number}>
+                  <span className="text-xs font-semibold tracking-[0.18em] text-ink/65 sm:col-span-2">{number}</span>
+                  <h3 className="font-['Instrument_Serif'] text-3xl sm:col-span-4 sm:text-4xl xl:col-span-3">{title}</h3>
+                  <p className="max-w-xl text-base leading-7 text-ink/70 sm:col-span-6 xl:col-span-7 xl:max-w-none xl:whitespace-nowrap">{description}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+      </div>
 
       <section id="contact" className="scroll-mt-20 bg-paper px-4 pb-4 sm:px-6 sm:pb-6">
         <div className="relative mx-auto flex min-h-[620px] max-w-[1500px] items-center justify-center overflow-hidden rounded-[2.5rem] bg-accent px-5 py-20 text-center">
