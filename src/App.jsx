@@ -647,7 +647,7 @@ function ServicesPage({ onNavigate }) {
           </div>
         </section>
 
-        <section className="bg-ink px-5 py-20 text-paper sm:px-8 sm:py-28 lg:px-12 lg:py-32">
+        <section className="bg-charcoal px-5 py-20 text-paper selection:bg-paper selection:text-charcoal sm:px-8 sm:py-28 lg:px-12 lg:py-32">
           <div className="mx-auto max-w-7xl border-t border-paper/15">
             {orderedServiceOfferings.map((service, index) => (
               <article
@@ -665,7 +665,7 @@ function ServicesPage({ onNavigate }) {
                     src={service.src}
                     width="1400"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-ink/35 via-transparent to-paper/5" aria-hidden="true" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-charcoal/35 via-transparent to-paper/5" aria-hidden="true" />
                 </figure>
 
                 <div className={`lg:col-span-6 ${index % 2 ? 'lg:order-1 lg:pr-8' : 'lg:pl-8'}`}>
@@ -774,7 +774,7 @@ function GalleryPage({ onNavigate }) {
           </div>
         </section>
 
-        <section className="bg-ink px-5 py-20 text-paper sm:px-8 sm:py-28 lg:px-12 lg:py-32">
+        <section className="bg-charcoal px-5 py-20 text-paper selection:bg-paper selection:text-charcoal sm:px-8 sm:py-28 lg:px-12 lg:py-32">
           <div className="mx-auto max-w-7xl">
             <div className="grid gap-5 md:grid-cols-12 md:gap-6">
               {orderedGalleryCollections.map(({ cover, ...collection }) => (
@@ -797,8 +797,8 @@ function GalleryPage({ onNavigate }) {
                     style={cover && { objectPosition: cover.objectPosition }}
                     width="1600"
                   />
-                  <div className="absolute inset-0 -z-10 bg-gradient-to-b from-ink/25 via-transparent to-ink/85" aria-hidden="true" />
-                  <span className="w-fit rounded-full border border-paper/30 bg-ink/15 px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-paper/85 backdrop-blur-md">
+                  <div className="absolute inset-0 -z-10 bg-gradient-to-b from-charcoal/25 via-transparent to-charcoal/85" aria-hidden="true" />
+                  <span className="w-fit rounded-full border border-paper/30 bg-charcoal/15 px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-paper/85 backdrop-blur-md">
                     Collection {collection.number}
                   </span>
                   <div className="max-w-2xl">
