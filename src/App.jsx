@@ -1,6 +1,8 @@
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, Pause, Play } from 'lucide-react'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
+import ContactDateField from './ContactDateField.jsx'
+import GalleryCategoryLanding from './GalleryCategoryLanding.jsx'
 
 const siteNavigation = [
   { label: 'Home', href: '/', route: 'home' },
@@ -36,20 +38,20 @@ const solutions = [
 
 const gallery = [
   {
-    src: 'https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1600&q=85',
-    alt: 'An elegant event space prepared for a formal gathering',
+    src: '/home-gather-beautifully.jpg',
+    alt: 'An evening reception with pink floral centerpieces and gold chairs',
     label: 'Gather beautifully',
     className: 'md:col-span-7 md:row-span-2',
   },
   {
-    src: 'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1200&q=85',
-    alt: 'Atmospheric lighting over an evening event',
+    src: '/home-set-the-mood.jpg',
+    alt: 'A birthday celebration with pastel balloons and a pink floral backdrop',
     label: 'Set the mood',
     className: 'md:col-span-5',
   },
   {
-    src: 'https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=1200&q=85',
-    alt: 'A thoughtfully styled table setting',
+    src: '/home-make-it-yours.jpg',
+    alt: 'A branded live commerce set with a camera, greenery, and product displays',
     label: 'Make it yours',
     className: 'md:col-span-5',
   },
@@ -65,10 +67,10 @@ function Logo({
       alt="YL Event Studio logo"
       className={`${className} shrink-0 object-contain ${preserveTransparency ? '' : 'mix-blend-multiply'}`}
       decoding="async"
-      height="512"
+      height="1302"
       role="img"
       src={src}
-      width="512"
+      width="1464"
     />
   )
 }
@@ -168,9 +170,9 @@ function SiteHeader({ page = 'home', onNavigate }) {
           onClick={(event) => handleLinkClick(event, siteNavigation[0])}
         >
           <Logo
-            className="h-8 w-8"
+            className="h-9 w-9"
             preserveTransparency
-            src="/yl-event-studio-logo-transparent.png"
+            src="/yl-event-studio-logo.png"
           />
         </a>
 
@@ -188,8 +190,8 @@ function SiteHeader({ page = 'home', onNavigate }) {
             return (
               <a
                 aria-current={isCurrent ? 'page' : undefined}
-                className={`relative isolate flex min-h-11 min-w-12 items-center justify-center whitespace-nowrap rounded-full px-1.5 text-[9px] font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/50 active:bg-white/50 sm:min-w-0 sm:px-2.5 sm:text-sm ${
-                  isVisuallyCurrent ? 'text-ink' : 'text-ink/75 hover:bg-white/35 hover:text-ink'
+                className={`relative isolate flex min-h-11 min-w-12 items-center justify-center whitespace-nowrap rounded-full px-1.5 text-[9px] font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/50 active:bg-paper/50 sm:min-w-0 sm:px-2.5 sm:text-sm ${
+                  isVisuallyCurrent ? 'text-ink' : 'text-ink/75 hover:bg-paper/35 hover:text-ink'
                 }`}
                 href={item.href}
                 key={item.route}
@@ -224,9 +226,9 @@ function SiteFooter({ page = 'home' }) {
             alt="YL Event Studio"
             className="h-auto w-48 max-w-full object-contain sm:w-56"
             decoding="async"
-            height="158"
+            height="438"
             src="/yl-event-studio-footer-logo.png"
-            width="1200"
+            width="1464"
           />
         </a>
         <div className="space-y-3 text-sm text-ink/55 md:text-right">
@@ -310,10 +312,10 @@ function AboutPage({ onNavigate }) {
                 srcSet="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=800&q=84 800w, https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=1400&q=88 1400w"
                 width="1000"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-ink/55 via-transparent to-white/10" aria-hidden="true" />
-              <figcaption className="about-glass absolute bottom-5 left-5 right-5 flex items-end justify-between gap-5 rounded-[1.75rem] px-5 py-4 sm:bottom-6 sm:left-6 sm:right-6 sm:px-6 sm:py-5">
-                <span className="font-['Instrument_Serif'] text-6xl leading-none text-white">10+</span>
-                <span className="max-w-36 text-right text-xs font-semibold uppercase leading-5 tracking-[0.16em] text-white/85">
+              <div className="absolute inset-0 bg-gradient-to-t from-ink/55 via-transparent to-paper/10" aria-hidden="true" />
+              <figcaption className="about-glass absolute bottom-5 left-5 right-5 flex items-end justify-between gap-5 rounded-[1.5rem] px-5 py-4 backdrop-blur-md sm:bottom-6 sm:left-6 sm:right-6 sm:px-6 sm:py-5">
+                <span className="font-['Instrument_Serif'] text-6xl leading-none text-paper">10+</span>
+                <span className="max-w-36 text-right text-xs font-semibold uppercase leading-5 tracking-[0.16em] text-paper/85">
                   Years of event industry experience
                 </span>
               </figcaption>
@@ -321,14 +323,14 @@ function AboutPage({ onNavigate }) {
           </div>
         </section>
 
-        <section id="legacy" className="scroll-mt-20 bg-ink px-5 py-20 text-white sm:px-8 sm:py-28 lg:px-12 lg:py-36">
+        <section id="legacy" className="scroll-mt-20 bg-ink px-5 py-20 text-paper sm:px-8 sm:py-28 lg:px-12 lg:py-36">
           <div className="mx-auto grid max-w-7xl gap-14 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-4">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-white/50">Our legacy</p>
-              <p className="mt-8 font-['Instrument_Serif'] text-[8rem] leading-[0.7] tracking-tight text-white sm:text-[11rem]">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-paper/50">Our legacy</p>
+              <p className="mt-8 font-['Instrument_Serif'] text-[8rem] leading-[0.7] tracking-tight text-paper sm:text-[11rem]">
                 10+
               </p>
-              <p className="mt-7 max-w-xs text-sm uppercase leading-6 tracking-[0.16em] text-white/55">
+              <p className="mt-7 max-w-xs text-sm uppercase leading-6 tracking-[0.16em] text-paper/55">
                 Years learning what turns a room into an experience
               </p>
             </div>
@@ -337,7 +339,7 @@ function AboutPage({ onNavigate }) {
                 Craft is our culture.
                 <span className="block">Care is our standard.</span>
               </h2>
-              <p className="mt-8 max-w-2xl text-base leading-7 text-white/70 sm:text-lg sm:leading-8">
+              <p className="mt-8 max-w-2xl text-base leading-7 text-paper/70 sm:text-lg sm:leading-8">
                 For more than ten years, YL Event Studio has brought creative direction,
                 event operations, and hospitality together under one roof. We build every
                 experience around clarity, calm, and the confidence that every detail has
@@ -370,18 +372,16 @@ function AboutPage({ onNavigate }) {
           </div>
         </section>
 
-        <section id="leadership" className="scroll-mt-20 bg-[#E9E5FA] px-5 py-20 sm:px-8 sm:py-28 lg:px-12 lg:py-36">
+        <section id="leadership" className="scroll-mt-20 bg-[#EEE8DE] px-5 py-20 sm:px-8 sm:py-28 lg:px-12 lg:py-36">
           <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
             <figure className="relative min-h-[480px] overflow-hidden rounded-[2.5rem] lg:col-span-5 lg:min-h-[680px]">
               <img
-                alt="A refined event room prepared for guests"
-                className="absolute inset-0 h-full w-full object-cover"
-                height="1200"
+                alt="A pastel floral arch and a gold candelabra overlooking the water"
+                className="absolute inset-0 h-full w-full object-cover object-[center_60%]"
+                height="2160"
                 loading="lazy"
-                sizes="(min-width: 1024px) 40vw, calc(100vw - 40px)"
-                src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1400&q=88"
-                srcSet="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=800&q=84 800w, https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1400&q=88 1400w"
-                width="1000"
+                src="/about-leadership-floral-arch.jpg"
+                width="1440"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-ink/40 via-transparent to-transparent" aria-hidden="true" />
             </figure>
@@ -410,7 +410,7 @@ function AboutPage({ onNavigate }) {
         </section>
 
         <section id="contact" className="scroll-mt-20 bg-paper px-4 pb-4 pt-4 sm:px-6 sm:pb-6 sm:pt-6">
-          <div className="relative mx-auto flex min-h-[620px] max-w-[1500px] items-center justify-center overflow-hidden rounded-[2.5rem] bg-lavender px-5 py-20 text-center">
+          <div className="relative mx-auto flex min-h-[620px] max-w-[1500px] items-center justify-center overflow-hidden rounded-[2.5rem] bg-accent px-5 py-20 text-center">
             <div className="contact-orb contact-orb-one" aria-hidden="true" />
             <div className="contact-orb contact-orb-two" aria-hidden="true" />
             <div className="relative z-10 flex max-w-4xl flex-col items-center">
@@ -424,7 +424,7 @@ function AboutPage({ onNavigate }) {
                 to final guest experience.
               </p>
               <a
-                className="group mt-8 inline-flex min-h-11 items-center gap-2 rounded-xl bg-ink px-7 py-3.5 text-sm font-semibold text-white shadow-[0_10px_30px_rgba(27,19,60,0.22)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_14px_36px_rgba(27,19,60,0.30)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-lavender active:scale-[0.98] motion-reduce:hover:translate-y-0"
+                className="group mt-8 inline-flex min-h-11 items-center gap-2 rounded-xl bg-ink px-7 py-3.5 text-sm font-semibold text-paper shadow-[0_10px_30px_rgba(42,51,1,0.22)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_14px_36px_rgba(42,51,1,0.30)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper focus-visible:ring-offset-2 focus-visible:ring-offset-accent active:scale-[0.98] motion-reduce:hover:translate-y-0"
                 href="mailto:hello@yleventstudio.com?subject=Event%20inquiry"
               >
                 Start an inquiry
@@ -449,6 +449,11 @@ const galleryCollections = [
     src: 'https://images.unsplash.com/photo-1768222935380-0a3a76fbb42e?auto=format&fit=crop&w=1800&q=88',
     srcSet: 'https://images.unsplash.com/photo-1768222935380-0a3a76fbb42e?auto=format&fit=crop&w=900&q=82 900w, https://images.unsplash.com/photo-1768222935380-0a3a76fbb42e?auto=format&fit=crop&w=1800&q=88 1800w',
     alt: 'A professional live commerce control room with a multiview production monitor',
+    cover: {
+      src: '/gallery-live-commerce-cover.jpg',
+      alt: 'A Nescafé live commerce set with illuminated shelves, coffee products, and greenery',
+      objectPosition: '56% center',
+    },
     className: 'md:col-span-7 md:min-h-[660px]',
   },
   {
@@ -459,6 +464,11 @@ const galleryCollections = [
     src: 'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1600&q=88',
     srcSet: 'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=800&q=82 800w, https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1600&q=88 1600w',
     alt: 'A large corporate event with immersive stage lighting',
+    cover: {
+      src: '/gallery-events/display-coral-florals.jpg',
+      alt: 'Coral roses and greenery beside printed event materials on a display table',
+      objectPosition: '58% 76%',
+    },
     className: 'md:col-span-5 md:min-h-[660px]',
   },
   {
@@ -469,6 +479,11 @@ const galleryCollections = [
     src: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1800&q=88',
     srcSet: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=900&q=82 900w, https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1800&q=88 1800w',
     alt: 'Guests exploring a large experiential event environment',
+    cover: {
+      src: '/gallery-exhibits-cover.jpg',
+      alt: 'The SEG Solar grand opening display framed by red, white, and blue balloons',
+      objectPosition: 'center 60%',
+    },
     className: 'md:col-span-12 md:min-h-[560px]',
   },
   {
@@ -479,6 +494,11 @@ const galleryCollections = [
     src: 'https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1600&q=88',
     srcSet: 'https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=800&q=82 800w, https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1600&q=88 1600w',
     alt: 'An elegant wedding reception prepared for guests',
+    cover: {
+      src: '/gallery-weddings-cover.jpg',
+      alt: 'A candlelit wedding table with pink flowers and blurred city lights in the background',
+      objectPosition: 'center 80%',
+    },
     className: 'md:col-span-5 md:min-h-[620px]',
   },
   {
@@ -489,6 +509,11 @@ const galleryCollections = [
     src: 'https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=1800&q=88',
     srcSet: 'https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=900&q=82 900w, https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=1800&q=88 1800w',
     alt: 'A private party with colorful balloons and celebration details',
+    cover: {
+      src: '/gallery-private-parties-cover.jpg',
+      alt: 'A birthday backdrop with pink and white balloons, flowers, and an illuminated Happy Birthday sign',
+      objectPosition: '58% center',
+    },
     className: 'md:col-span-7 md:min-h-[620px]',
   },
 ]
@@ -500,8 +525,8 @@ const serviceOfferings = [
     eyebrow: 'Livestreams, fully staged.',
     description: 'Turn TikTok Shop, Whatnot, and Amazon Live sessions into engaging shopping experiences. We design the branded set, product flow, booth, and technical setup so hosts can present confidently and audiences can discover, connect, and shop in real time.',
     features: ['Brand Design', 'Live Commerce Design', 'Booth Decoration', 'Equipment'],
-    src: 'https://images.unsplash.com/photo-1768222935380-0a3a76fbb42e?auto=format&fit=crop&w=1600&q=88',
-    alt: 'A professional live commerce production environment',
+    src: '/services-live-commerce.jpg',
+    alt: 'A branded live commerce product display with illuminated shelves and orange walls',
   },
   {
     id: 'corporate-events',
@@ -509,8 +534,8 @@ const serviceOfferings = [
     eyebrow: 'Bring the room together',
     description: 'Host conferences, galas, summits, kickoffs, and client programs in a setting that adapts to the message. We shape guest flow, presentation zones, and atmosphere around the way your team needs to connect.',
     features: ['Galas and awards', 'Conferences and summits', 'Team kickoffs'],
-    src: 'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1600&q=88',
-    alt: 'A corporate event with immersive lighting and a live audience',
+    src: '/services-corporate-events.jpg',
+    alt: 'A catered event buffet with appetizers, drinks, and a pink Top Seller sign',
   },
   {
     id: 'exhibits',
@@ -518,8 +543,8 @@ const serviceOfferings = [
     eyebrow: 'Give ideas a footprint',
     description: 'Turn the studio into a showcase, installation, or product environment that invites people to explore. Flexible indoor and outdoor areas make room for installations, demonstrations, and layered brand stories.',
     features: ['Flexible floor plans', 'Installations', 'Showcases', 'Booth setup'],
-    src: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1600&q=88',
-    alt: 'Guests moving through an experiential exhibit environment',
+    src: '/services-exhibits.jpg',
+    alt: 'An indoor grand opening stage with blue lighting, large screens, and event signage',
   },
   {
     id: 'weddings',
@@ -527,8 +552,8 @@ const serviceOfferings = [
     eyebrow: 'Make the day your own',
     description: 'Build a celebration around your traditions, your people, and the way you want the day to feel. The studio can shift from ceremony to reception while keeping every transition thoughtful and welcoming.',
     features: ['Wedding Planner', 'Wedding design', 'Venue booking', 'Venue decoration', 'Vendor coordination', 'Ceremony planning'],
-    src: 'https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1600&q=88',
-    alt: 'An elegant wedding reception prepared for guests',
+    src: '/services-weddings.jpg',
+    alt: 'Wedding rings, vow books, bridal shoes, and colorful flowers on lace',
   },
   {
     id: 'private-parties',
@@ -536,8 +561,8 @@ const serviceOfferings = [
     eyebrow: 'Celebrate in your language',
     description: 'From birthdays and showers to intimate dinners and milestone celebrations, every gathering starts with the guest of honor. We provide a versatile setting and the freedom to make it personal.',
     features: ['Birthday and showers', 'Graduations', 'Anniversary', 'Private dining'],
-    src: 'https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=1600&q=88',
-    alt: 'A colorful private party prepared for a milestone celebration',
+    src: '/services-private-parties.jpg',
+    alt: 'A blue and white balloon arrangement framing a cake and dessert display',
   },
 ]
 
@@ -557,6 +582,14 @@ const orderedGalleryCollections = offeringOrder.map((id, index) => ({
   ...galleryCollections.find((collection) => collection.id === id),
   number: String(index + 1).padStart(2, '0'),
 }))
+
+function HeroImageCaption({ children }) {
+  return (
+    <figcaption className="hero-image-caption absolute bottom-5 left-5 right-5 rounded-[1.5rem] px-5 py-4 text-sm leading-6 text-paper/85 backdrop-blur-md sm:bottom-6 sm:left-6 sm:right-6 sm:px-6">
+      {children}
+    </figcaption>
+  )
+}
 
 function ServicesPage({ onNavigate }) {
   return (
@@ -583,18 +616,18 @@ function ServicesPage({ onNavigate }) {
 
               <figure className="services-hero-frame relative min-h-[360px] overflow-hidden rounded-[2.5rem] sm:min-h-[480px] lg:col-span-5 lg:h-[70vh] lg:max-h-[760px]">
                 <img
-                  alt="An immersive live event with atmospheric stage lighting"
+                  alt="Yellow roses and blue flowers arranged on an event table"
                   className="absolute inset-0 h-full w-full object-cover"
                   fetchPriority="high"
-                  height="1200"
+                  height="2048"
                   sizes="(min-width: 1024px) 40vw, calc(100vw - 40px)"
-                  src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1400&q=88"
-                  width="1000"
+                  src="/services-floral-hero.jpg"
+                  width="1365"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-ink/55 via-transparent to-white/10" aria-hidden="true" />
-                <figcaption className="services-hero-caption absolute bottom-5 left-5 right-5 rounded-[1.5rem] px-5 py-4 text-sm leading-6 text-white/85 backdrop-blur-md sm:bottom-6 sm:left-6 sm:right-6 sm:px-6">
+                <div className="absolute inset-0 bg-gradient-to-t from-ink/55 via-transparent to-paper/10" aria-hidden="true" />
+                <HeroImageCaption>
                   One adaptable studio. Five ways to make an impact.
-                </figcaption>
+                </HeroImageCaption>
               </figure>
             </div>
 
@@ -602,7 +635,7 @@ function ServicesPage({ onNavigate }) {
               <div className="flex min-w-max items-center gap-1 md:w-full md:min-w-full md:justify-center">
                 {orderedServiceOfferings.map((service) => (
                   <a
-                    className="flex min-h-11 items-center rounded-full px-4 text-xs font-semibold uppercase tracking-[0.14em] text-ink/70 transition-colors duration-200 hover:bg-white/60 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/50 sm:px-5"
+                    className="flex min-h-11 items-center rounded-full px-4 text-xs font-semibold uppercase tracking-[0.14em] text-ink/70 transition-colors duration-200 hover:bg-paper/60 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/50 sm:px-5"
                     href={`#${service.id}`}
                     key={service.id}
                   >
@@ -614,11 +647,11 @@ function ServicesPage({ onNavigate }) {
           </div>
         </section>
 
-        <section className="bg-ink px-5 py-20 text-white sm:px-8 sm:py-28 lg:px-12 lg:py-32">
-          <div className="mx-auto max-w-7xl border-t border-white/15">
+        <section className="bg-ink px-5 py-20 text-paper sm:px-8 sm:py-28 lg:px-12 lg:py-32">
+          <div className="mx-auto max-w-7xl border-t border-paper/15">
             {orderedServiceOfferings.map((service, index) => (
               <article
-                className="service-brief grid scroll-mt-24 gap-8 border-b border-white/15 py-14 lg:grid-cols-12 lg:items-center lg:gap-14 lg:py-20"
+                className="service-brief grid scroll-mt-24 gap-8 border-b border-paper/15 py-14 lg:grid-cols-12 lg:items-center lg:gap-14 lg:py-20"
                 id={service.id}
                 key={service.id}
               >
@@ -632,20 +665,20 @@ function ServicesPage({ onNavigate }) {
                     src={service.src}
                     width="1400"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-ink/35 via-transparent to-white/5" aria-hidden="true" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-ink/35 via-transparent to-paper/5" aria-hidden="true" />
                 </figure>
 
                 <div className={`lg:col-span-6 ${index % 2 ? 'lg:order-1 lg:pr-8' : 'lg:pl-8'}`}>
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-white/48">{service.eyebrow}</p>
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-paper/48">{service.eyebrow}</p>
                   <h2 className="mt-5 font-['Instrument_Serif'] text-5xl leading-[0.9] tracking-tight sm:text-6xl lg:text-7xl">
                     {service.title}
                   </h2>
-                  <p className="mt-7 max-w-xl text-base leading-7 text-white/68 sm:text-lg sm:leading-8">
+                  <p className="mt-7 max-w-xl text-base leading-7 text-paper/68 sm:text-lg sm:leading-8">
                     {service.description}
                   </p>
                   <ul className="mt-9 flex flex-wrap gap-2.5" aria-label={`${service.title} capabilities`}>
                     {service.features.map((feature) => (
-                      <li className="rounded-full border border-white/18 bg-white/[0.07] px-4 py-2 text-sm text-white/75 backdrop-blur-sm" key={feature}>
+                      <li className="rounded-full border border-paper/18 bg-paper/[0.07] px-4 py-2 text-sm text-paper/75 backdrop-blur-sm" key={feature}>
                         {feature}
                       </li>
                     ))}
@@ -657,7 +690,7 @@ function ServicesPage({ onNavigate }) {
         </section>
 
         <section className="bg-paper px-4 py-4 sm:px-6 sm:py-6">
-          <div className="relative mx-auto flex min-h-[560px] max-w-[1500px] items-center justify-center overflow-hidden rounded-[2.5rem] bg-lavender px-5 py-20 text-center">
+          <div className="relative mx-auto flex min-h-[560px] max-w-[1500px] items-center justify-center overflow-hidden rounded-[2.5rem] bg-accent px-5 py-20 text-center">
             <div className="contact-orb contact-orb-one" aria-hidden="true" />
             <div className="contact-orb contact-orb-two" aria-hidden="true" />
             <div className="relative z-10 flex max-w-4xl flex-col items-center">
@@ -667,7 +700,7 @@ function ServicesPage({ onNavigate }) {
                 <span className="block">entirely yours.</span>
               </h2>
               <a
-                className="group mt-8 inline-flex min-h-11 items-center gap-2 rounded-xl bg-ink px-7 py-3.5 text-sm font-semibold text-white shadow-[0_10px_30px_rgba(27,19,60,0.22)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_14px_36px_rgba(27,19,60,0.30)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-lavender active:scale-[0.98] motion-reduce:hover:translate-y-0"
+                className="group mt-8 inline-flex min-h-11 items-center gap-2 rounded-xl bg-ink px-7 py-3.5 text-sm font-semibold text-paper shadow-[0_10px_30px_rgba(42,51,1,0.22)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_14px_36px_rgba(42,51,1,0.30)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper focus-visible:ring-offset-2 focus-visible:ring-offset-accent active:scale-[0.98] motion-reduce:hover:translate-y-0"
                 href="/?page=contact"
               >
                 Plan your event
@@ -684,6 +717,11 @@ function ServicesPage({ onNavigate }) {
 }
 
 function GalleryPage({ onNavigate }) {
+  const collectionDestination = (collection) => ({
+    href: `/?page=gallery&category=${collection.id}`,
+    route: `gallery-category:${collection.id}`,
+  })
+
   return (
     <>
       <a className="skip-link" href="#main-content">Skip to main content</a>
@@ -706,14 +744,15 @@ function GalleryPage({ onNavigate }) {
               </div>
               <figure className="about-image-frame relative min-h-[340px] overflow-hidden rounded-[2.5rem] sm:min-h-[460px] lg:col-span-5 lg:h-[70vh] lg:max-h-[760px]">
                 <img
-                  alt="Guests celebrating together beneath atmospheric event lighting"
-                  className="absolute inset-0 h-full w-full object-cover"
+                  alt="Pink flowers and greenery on white marquee lettering against a blue sky"
+                  className="absolute inset-0 h-full w-full object-cover object-[center_30%]"
                   fetchPriority="high"
-                  height="1080"
-                  src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1440&h=1080&q=88"
-                  width="1440"
+                  height="1920"
+                  src="/gallery-floral-hero.jpg"
+                  width="1280"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-ink/30 via-transparent to-white/10" aria-hidden="true" />
+                <div className="absolute inset-0 bg-gradient-to-t from-ink/55 via-transparent to-paper/10" aria-hidden="true" />
+                <HeroImageCaption>Explore the details that bring each event to life.</HeroImageCaption>
               </figure>
             </div>
 
@@ -721,9 +760,10 @@ function GalleryPage({ onNavigate }) {
               <div className="flex min-w-max items-center gap-1 md:w-full md:min-w-full md:justify-center">
                 {orderedGalleryCollections.map((collection) => (
                   <a
-                    className="flex min-h-11 items-center gap-2 rounded-full px-4 text-xs font-semibold uppercase tracking-[0.14em] text-ink/70 transition-colors duration-200 hover:bg-white/60 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/50 sm:px-5"
-                    href={`#${collection.id}`}
+                    className="flex min-h-11 items-center gap-2 rounded-full px-4 text-xs font-semibold uppercase tracking-[0.14em] text-ink/70 transition-colors duration-200 hover:bg-paper/60 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/50 sm:px-5"
+                    href={collectionDestination(collection).href}
                     key={collection.id}
+                    onClick={(event) => onNavigate?.(event, collectionDestination(collection))}
                   >
                     <span className="text-ink/40" aria-hidden="true">{collection.number}</span>
                     {collection.title}
@@ -734,45 +774,49 @@ function GalleryPage({ onNavigate }) {
           </div>
         </section>
 
-        <section className="bg-ink px-5 py-20 text-white sm:px-8 sm:py-28 lg:px-12 lg:py-32">
+        <section className="bg-ink px-5 py-20 text-paper sm:px-8 sm:py-28 lg:px-12 lg:py-32">
           <div className="mx-auto max-w-7xl">
             <div className="grid gap-5 md:grid-cols-12 md:gap-6">
-              {orderedGalleryCollections.map((collection) => (
-                <article
-                  className={`gallery-collection group relative isolate flex min-h-[520px] scroll-mt-28 flex-col justify-between overflow-hidden rounded-[2.25rem] p-6 sm:p-8 ${collection.className}`}
+              {orderedGalleryCollections.map(({ cover, ...collection }) => (
+                <a
+                  aria-label={`Explore ${collection.title}`}
+                  className={`gallery-collection group relative isolate flex min-h-[520px] scroll-mt-28 flex-col justify-between overflow-hidden rounded-[2.25rem] p-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper sm:p-8 ${collection.className}`}
+                  href={collectionDestination(collection).href}
                   id={collection.id}
                   key={collection.id}
+                  onClick={(event) => onNavigate?.(event, collectionDestination(collection))}
                 >
                   <img
-                    alt={collection.alt}
+                    alt={cover?.alt ?? collection.alt}
                     className="absolute inset-0 -z-20 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.025] motion-reduce:transition-none"
                     height="1200"
                     loading="lazy"
                     sizes="(min-width: 768px) 58vw, calc(100vw - 40px)"
-                    src={collection.src}
-                    srcSet={collection.srcSet}
+                    src={cover?.src ?? collection.src}
+                    srcSet={cover ? undefined : collection.srcSet}
+                    style={cover && { objectPosition: cover.objectPosition }}
                     width="1600"
                   />
                   <div className="absolute inset-0 -z-10 bg-gradient-to-b from-ink/25 via-transparent to-ink/85" aria-hidden="true" />
-                  <span className="w-fit rounded-full border border-white/30 bg-ink/15 px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-white/85 backdrop-blur-md">
+                  <span className="w-fit rounded-full border border-paper/30 bg-ink/15 px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-paper/85 backdrop-blur-md">
                     Collection {collection.number}
                   </span>
                   <div className="max-w-2xl">
                     <h2 className="font-['Instrument_Serif'] text-5xl leading-none tracking-tight sm:text-6xl">
                       {collection.title}
                     </h2>
-                    <p className="mt-4 max-w-xl text-sm leading-6 text-white/75 sm:text-base sm:leading-7">
+                    <p className="mt-4 max-w-xl text-sm leading-6 text-paper/75 sm:text-base sm:leading-7">
                       {collection.description}
                     </p>
                   </div>
-                </article>
+                </a>
               ))}
             </div>
           </div>
         </section>
 
         <section id="contact" className="scroll-mt-20 bg-paper px-4 pb-4 pt-4 sm:px-6 sm:pb-6 sm:pt-6">
-          <div className="relative mx-auto flex min-h-[620px] max-w-[1500px] items-center justify-center overflow-hidden rounded-[2.5rem] bg-lavender px-5 py-20 text-center">
+          <div className="relative mx-auto flex min-h-[620px] max-w-[1500px] items-center justify-center overflow-hidden rounded-[2.5rem] bg-accent px-5 py-20 text-center">
             <div className="contact-orb contact-orb-one" aria-hidden="true" />
             <div className="contact-orb contact-orb-two" aria-hidden="true" />
             <div className="relative z-10 flex max-w-4xl flex-col items-center">
@@ -786,7 +830,7 @@ function GalleryPage({ onNavigate }) {
                 will help shape the space around it.
               </p>
               <a
-                className="group mt-8 inline-flex min-h-11 items-center gap-2 rounded-xl bg-ink px-7 py-3.5 text-sm font-semibold text-white shadow-[0_10px_30px_rgba(27,19,60,0.22)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_14px_36px_rgba(27,19,60,0.30)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-lavender active:scale-[0.98] motion-reduce:hover:translate-y-0"
+                className="group mt-8 inline-flex min-h-11 items-center gap-2 rounded-xl bg-ink px-7 py-3.5 text-sm font-semibold text-paper shadow-[0_10px_30px_rgba(42,51,1,0.22)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_14px_36px_rgba(42,51,1,0.30)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper focus-visible:ring-offset-2 focus-visible:ring-offset-accent active:scale-[0.98] motion-reduce:hover:translate-y-0"
                 href="mailto:hello@yleventstudio.com?subject=Gallery%20inquiry"
               >
                 Start an inquiry
@@ -799,6 +843,70 @@ function GalleryPage({ onNavigate }) {
         <SiteFooter page="gallery" />
       </main>
     </>
+  )
+}
+
+function ContactVideo() {
+  const videoRef = useRef(null)
+  const [isMuted, setIsMuted] = useState(false)
+  const [isPlaying, setIsPlaying] = useState(false)
+
+  useEffect(() => {
+    const video = videoRef.current
+    let active = true
+
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      video.play().catch((error) => {
+        if (!active || error.name !== 'NotAllowedError') return
+        video.muted = true
+        video.play().catch(() => {})
+      })
+    }
+
+    return () => {
+      active = false
+      video.pause()
+    }
+  }, [])
+
+  function togglePlayback() {
+    const video = videoRef.current
+    if (video.paused) {
+      video.play().catch(() => {})
+    } else {
+      video.pause()
+    }
+  }
+
+  function toggleSound() {
+    const video = videoRef.current
+    video.muted = !video.muted
+  }
+
+  return (
+    <figure className="contact-image-frame relative aspect-[9/16] w-full max-w-[27.5rem] self-center justify-self-center overflow-hidden rounded-[2.5rem] bg-ink lg:col-span-5 lg:justify-self-end">
+      <video
+        aria-label="Wedding highlights"
+        className="absolute inset-0 h-full w-full object-cover"
+        loop
+        onPause={() => setIsPlaying(false)}
+        onPlay={() => setIsPlaying(true)}
+        onVolumeChange={(event) => setIsMuted(event.currentTarget.muted)}
+        playsInline
+        preload="auto"
+        ref={videoRef}
+        src="/contact-wedding.mp4"
+      />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/30 via-transparent to-paper/10" aria-hidden="true" />
+      <div className="contact-video-controls absolute bottom-5 right-5 flex gap-2">
+        <button aria-label={isPlaying ? 'Pause video' : 'Play video'} onClick={togglePlayback} type="button">
+          {isPlaying ? <Pause aria-hidden="true" size={20} /> : <Play aria-hidden="true" size={20} />}
+        </button>
+        <button aria-label={isMuted ? 'Unmute video' : 'Mute video'} onClick={toggleSound} type="button">
+          <img alt="" height="20" src={isMuted ? '/contact-video-mute.svg' : '/contact-video-unmute.svg'} width="20" />
+        </button>
+      </div>
+    </figure>
   )
 }
 
@@ -897,10 +1005,7 @@ function ContactPage({ onNavigate }) {
                   </select>
                 </label>
 
-                <label className="contact-field">
-                  <span>Event Date</span>
-                  <input autoComplete="off" name="event_date" required type="date" />
-                </label>
+                <ContactDateField />
 
                 <label className="contact-field sm:col-span-2">
                   <span>Message</span>
@@ -909,7 +1014,7 @@ function ContactPage({ onNavigate }) {
 
                 <div className="flex flex-col items-start gap-4 sm:col-span-2">
                   <button
-                    className="group inline-flex min-h-12 items-center gap-3 rounded-xl bg-ink px-7 py-3.5 text-sm font-semibold text-white shadow-[0_12px_30px_rgba(27,19,60,0.2)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_16px_36px_rgba(27,19,60,0.28)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/50 focus-visible:ring-offset-2 active:scale-[0.98] motion-reduce:hover:translate-y-0"
+                    className="group inline-flex min-h-12 items-center gap-3 rounded-xl bg-ink px-7 py-3.5 text-sm font-semibold text-paper shadow-[0_12px_30px_rgba(42,51,1,0.2)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_16px_36px_rgba(42,51,1,0.28)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/50 focus-visible:ring-offset-2 active:scale-[0.98] motion-reduce:hover:translate-y-0"
                     disabled={formStatus.state === 'submitting'}
                     type="submit"
                   >
@@ -933,19 +1038,7 @@ function ContactPage({ onNavigate }) {
               </form>
             </div>
 
-            <figure className="contact-image-frame relative min-h-[460px] overflow-hidden rounded-[2.5rem] lg:col-span-5 lg:min-h-0">
-              <img
-                alt="An elegant event space arranged for an intimate gathering"
-                className="absolute inset-0 h-full w-full object-cover"
-                fetchPriority="high"
-                height="1400"
-                sizes="(min-width: 1024px) 40vw, calc(100vw - 40px)"
-                src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1200&q=88"
-                srcSet="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=800&q=84 800w, https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1200&q=88 1200w"
-                width="900"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-ink/30 via-transparent to-white/10" aria-hidden="true" />
-            </figure>
+            <ContactVideo />
           </div>
         </section>
 
@@ -956,7 +1049,11 @@ function ContactPage({ onNavigate }) {
 }
 
 function getRouteFromLocation() {
-  const page = new URLSearchParams(window.location.search).get('page')
+  const params = new URLSearchParams(window.location.search)
+  const page = params.get('page')
+  const category = params.get('category')
+
+  if (page === 'gallery' && offeringOrder.includes(category)) return `gallery-category:${category}`
 
   if (page === 'about' || page === 'gallery' || page === 'contact' || page === 'services') return page
   return 'home'
@@ -971,6 +1068,10 @@ function App() {
   const galleryPage = route === 'gallery'
   const contactPage = route === 'contact'
   const servicesPage = route === 'services'
+  const galleryCategory = route.startsWith('gallery-category:')
+    ? orderedGalleryCollections.find((collection) => collection.id === route.slice('gallery-category:'.length))
+    : null
+  const categoryPage = Boolean(galleryCategory)
 
   const handleNavigate = (event, item) => {
     if (
@@ -1015,6 +1116,15 @@ function App() {
       }, 190)
     }
 
+    // Collection pages own their entrance sequence, so reveal them directly.
+    if (item.route.startsWith('gallery-category:')) {
+      window.clearTimeout(routeTransitionTimerRef.current)
+      setTransitionStage('idle')
+      updateRoute()
+      window.requestAnimationFrame(revealDestination)
+      return
+    }
+
     if (!reduceMotion && document.startViewTransition && item.route !== route) {
       const transition = document.startViewTransition(updateRoute)
       transition.finished.finally(revealDestination)
@@ -1040,7 +1150,7 @@ function App() {
   }, [])
 
   useEffect(() => {
-    if (aboutPage || galleryPage || contactPage || servicesPage) return undefined
+    if (aboutPage || galleryPage || contactPage || servicesPage || categoryPage) return undefined
 
     const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)')
 
@@ -1058,10 +1168,12 @@ function App() {
     motionPreference.addEventListener('change', syncVideoPlayback)
 
     return () => motionPreference.removeEventListener('change', syncVideoPlayback)
-  }, [aboutPage, contactPage, galleryPage, servicesPage])
+  }, [aboutPage, contactPage, galleryPage, servicesPage, categoryPage])
 
   useEffect(() => {
-    document.title = aboutPage
+    document.title = categoryPage
+      ? `YL Event Studio — ${galleryCategory.title} Gallery`
+      : aboutPage
       ? 'YL Event Studio — Experience & Excellence'
       : galleryPage
         ? 'YL Event Studio — Gallery'
@@ -1070,10 +1182,10 @@ function App() {
           : servicesPage
             ? 'YL Event Studio — Services'
             : 'YL Event Studio | Experience Event'
-  }, [aboutPage, contactPage, galleryPage, servicesPage])
+  }, [aboutPage, contactPage, galleryPage, servicesPage, categoryPage, galleryCategory?.id])
 
   useEffect(() => {
-    if (aboutPage || galleryPage || contactPage || servicesPage || !window.location.hash) return undefined
+    if (aboutPage || galleryPage || contactPage || servicesPage || categoryPage || !window.location.hash) return undefined
 
     const frame = window.requestAnimationFrame(() => {
       const target = document.getElementById(window.location.hash.slice(1))
@@ -1083,7 +1195,7 @@ function App() {
     })
 
     return () => window.cancelAnimationFrame(frame)
-  }, [aboutPage, contactPage, galleryPage, servicesPage])
+  }, [aboutPage, contactPage, galleryPage, servicesPage, categoryPage])
 
   const frameRoute = (content) => (
     <div className="route-stage" data-stage={transitionStage}>
@@ -1091,6 +1203,14 @@ function App() {
     </div>
   )
 
+  if (categoryPage) return frameRoute(
+    <GalleryCategoryLanding
+      collection={galleryCategory}
+      collections={orderedGalleryCollections}
+      key={galleryCategory.id}
+      onNavigate={handleNavigate}
+    />,
+  )
   if (aboutPage) return frameRoute(<AboutPage onNavigate={handleNavigate} />)
   if (galleryPage) return frameRoute(<GalleryPage onNavigate={handleNavigate} />)
   if (contactPage) return frameRoute(<ContactPage onNavigate={handleNavigate} />)
@@ -1116,7 +1236,7 @@ function App() {
             />
           </video>
         </div>
-        <div className="absolute inset-0 z-[1] bg-gradient-to-b from-white/10 via-transparent to-ink/10" aria-hidden="true" />
+        <div className="absolute inset-0 z-[1] bg-gradient-to-b from-paper/10 via-transparent to-ink/10" aria-hidden="true" />
 
         <SiteHeader onNavigate={handleNavigate} page={route} />
 
@@ -1130,7 +1250,7 @@ function App() {
             <span className="hero-liquid-line">whatever you imagine.</span>
           </h1>
 
-          <p className="hero-summary mt-6 max-w-4xl rounded-2xl border border-white/35 bg-white/45 px-6 py-3.5 text-base leading-relaxed text-ink/80 backdrop-blur-md md:mt-7 md:px-10 md:text-lg">
+          <p className="hero-summary mt-6 max-w-4xl rounded-2xl border border-paper/35 bg-paper/45 px-6 py-3.5 text-base leading-relaxed text-ink/80 backdrop-blur-md md:mt-7 md:px-10 md:text-lg">
             A flexible, professional setting for private gatherings, creative productions,
             <span className="block">
               and corporate events—thoughtfully designed to become entirely yours.
@@ -1174,7 +1294,10 @@ function App() {
                     aria-hidden="true"
                     className="flex h-11 w-11 items-center justify-center rounded-full bg-mist transition-transform duration-300 group-hover:scale-105 motion-reduce:transform-none"
                   >
-                    <img alt="" className="h-6 w-6 object-contain" src={solution.icon} />
+                    <span
+                      className="solution-icon h-6 w-6"
+                      style={{ maskImage: `url(${solution.icon})`, WebkitMaskImage: `url(${solution.icon})` }}
+                    />
                   </span>
                 </div>
                 <div className="mt-12">
@@ -1192,16 +1315,16 @@ function App() {
         </div>
       </section>
 
-      <section id="gallery" className="scroll-mt-20 bg-[#1B133C] px-5 py-20 text-white sm:px-8 sm:py-28 lg:px-12 lg:py-32">
+      <section id="gallery" className="scroll-mt-20 bg-[#2A3301] px-5 py-20 text-paper sm:px-8 sm:py-28 lg:px-12 lg:py-32">
         <div className="mx-auto max-w-7xl">
           <div>
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-white/50">Gallery</p>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-paper/50">Gallery</p>
               <h2 className="mt-4 font-['Instrument_Serif'] text-5xl leading-none tracking-tight sm:text-6xl lg:text-7xl">
                 Your vision, our innovation.
               </h2>
             </div>
-            <p className="mt-6 max-w-4xl text-base leading-7 text-white/65 lg:whitespace-nowrap">
+            <p className="mt-6 max-w-4xl text-base leading-7 text-paper/65 lg:whitespace-nowrap">
               From sunlit gatherings to evening celebrations, the studio changes character with every host.
             </p>
           </div>
@@ -1221,7 +1344,7 @@ function App() {
                   src={image.src}
                   width="1200"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#1B133C]/65 via-transparent to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#2A3301]/65 via-transparent to-transparent" />
                 <figcaption className="absolute bottom-0 left-0 p-6 font-['Instrument_Serif'] text-2xl sm:p-7 sm:text-3xl">
                   {image.label}
                 </figcaption>
@@ -1231,7 +1354,7 @@ function App() {
         </div>
       </section>
 
-      <section id="about" className="scroll-mt-20 bg-[#E9E5FA] px-5 py-20 sm:px-8 sm:py-28 lg:px-12 lg:py-36">
+      <section id="about" className="scroll-mt-20 bg-[#EEE8DE] px-5 py-20 sm:px-8 sm:py-28 lg:px-12 lg:py-36">
         <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-7">
             <p className="section-label">About YL Event Studio</p>
@@ -1240,9 +1363,9 @@ function App() {
               <span className="block">without the blank feeling.</span>
             </h2>
           </div>
-          <div className="lg:col-span-5 lg:pl-8">
+          <div className="lg:col-span-5">
             <p className="text-base leading-7 text-ink/75 sm:text-lg sm:leading-8">
-              With 10+ years of experience in the event industry,<br />YL Event Studio brings
+              With 10+ years of experience in the event industry, YL Event Studio brings
               seasoned insight to every gathering. Our flexible indoor and outdoor
               spaces, thoughtful finishes, and production-friendly approach make it easier to
               turn each idea into a memorable experience.
@@ -1250,7 +1373,7 @@ function App() {
             <div className="mt-8 flex flex-wrap gap-2.5">
               {['Private gatherings', 'Creative productions', 'Corporate events'].map((item) => (
                 <span
-                  className="rounded-full border border-ink/10 bg-white/45 px-4 py-2 text-sm font-medium text-ink/75"
+                  className="whitespace-nowrap rounded-full border border-ink/10 bg-paper/45 px-4 py-2 text-sm font-medium text-ink/75 lg:px-2.5 2xl:px-4"
                   key={item}
                 >
                   {item}
@@ -1261,7 +1384,7 @@ function App() {
         </div>
       </section>
 
-      <section className="bg-[#F7F6FB] px-5 py-20 sm:px-8 sm:py-28 lg:px-12 lg:py-36">
+      <section className="bg-[#FFF8F1] px-5 py-20 sm:px-8 sm:py-28 lg:px-12 lg:py-36">
         <div className="mx-auto max-w-7xl">
           <div className="max-w-3xl">
             <p className="section-label">How it comes together</p>
@@ -1278,8 +1401,8 @@ function App() {
             ].map(([number, title, description]) => (
               <li className="grid gap-4 border-b border-ink/15 py-7 sm:grid-cols-12 sm:items-center sm:py-9" key={number}>
                 <span className="text-xs font-semibold tracking-[0.18em] text-ink/50 sm:col-span-2">{number}</span>
-                <h3 className="font-['Instrument_Serif'] text-3xl sm:col-span-4 sm:text-4xl">{title}</h3>
-                <p className="max-w-xl text-base leading-7 text-ink/65 sm:col-span-6">{description}</p>
+                <h3 className="font-['Instrument_Serif'] text-3xl sm:col-span-4 sm:text-4xl xl:col-span-3">{title}</h3>
+                <p className="max-w-xl text-base leading-7 text-ink/65 sm:col-span-6 xl:col-span-7 xl:max-w-none xl:whitespace-nowrap">{description}</p>
               </li>
             ))}
           </ol>
@@ -1287,26 +1410,25 @@ function App() {
       </section>
 
       <section id="contact" className="scroll-mt-20 bg-paper px-4 pb-4 sm:px-6 sm:pb-6">
-        <div className="relative mx-auto flex min-h-[620px] max-w-[1500px] items-center justify-center overflow-hidden rounded-[2.5rem] bg-lavender px-5 py-20 text-center">
+        <div className="relative mx-auto flex min-h-[620px] max-w-[1500px] items-center justify-center overflow-hidden rounded-[2.5rem] bg-accent px-5 py-20 text-center">
           <div className="contact-orb contact-orb-one" aria-hidden="true" />
           <div className="contact-orb contact-orb-two" aria-hidden="true" />
           <div className="relative z-10 flex max-w-4xl flex-col items-center">
             <p className="section-label">Plan your event</p>
-            <h2 className="mt-5 font-['Instrument_Serif'] text-5xl leading-[0.9] tracking-tight sm:text-7xl lg:text-8xl">
-              Let&apos;s bring your event
-              <span className="block">to life.</span>
+            <h2 className="mt-5 font-['Instrument_Serif'] text-4xl leading-[0.9] tracking-tight sm:text-6xl lg:whitespace-nowrap lg:text-7xl">
+              Let&apos;s bring your event to life.
             </h2>
             <p className="mt-6 max-w-xl text-base leading-7 text-ink/70">
               Share the event date, type, and what you are imagining or planning.
             </p>
             <a
-              className="group mt-8 inline-flex min-h-11 items-center gap-2 rounded-xl bg-ink px-7 py-3.5 text-sm font-semibold text-white shadow-[0_10px_30px_rgba(27,19,60,0.22)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_14px_36px_rgba(27,19,60,0.30)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-lavender active:scale-[0.98] motion-reduce:hover:translate-y-0"
+              className="group mt-8 inline-flex min-h-11 items-center gap-2 rounded-xl bg-ink px-7 py-3.5 text-sm font-semibold text-paper shadow-[0_10px_30px_rgba(42,51,1,0.22)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_14px_36px_rgba(42,51,1,0.30)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper focus-visible:ring-offset-2 focus-visible:ring-offset-accent active:scale-[0.98] motion-reduce:hover:translate-y-0"
               href="mailto:hello@yleventstudio.com?subject=Event%20inquiry"
             >
               Start an inquiry
               <ArrowRight aria-hidden="true" className="h-4 w-4" strokeWidth={1.75} />
             </a>
-            <a className="mt-4 text-xs font-medium text-[#1B133C]/60 underline decoration-[#1B133C]/25 underline-offset-4 hover:text-[#1B133C]" href="mailto:hello@yleventstudio.com">
+            <a className="mt-4 text-xs font-medium text-[#2A3301]/60 underline decoration-[#2A3301]/25 underline-offset-4 hover:text-[#2A3301]" href="mailto:hello@yleventstudio.com">
               hello@yleventstudio.com
             </a>
           </div>
